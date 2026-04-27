@@ -6,6 +6,7 @@ Converts raw Riot/Henrik API responses into clean, ML-ready stat dictionaries.
 from __future__ import annotations
 from dataclasses import dataclass, field, asdict
 from typing import Optional
+from collections import Counter
 from src.utils.logger import logger
 
 

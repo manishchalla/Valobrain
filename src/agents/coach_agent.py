@@ -134,6 +134,11 @@ def make_coordinator_node(llm: LLMBackend, memory: PlayerMemory):
     return coordinator
 
 
+def _get_specialist_entry_points(state: CoachState) -> list[str]:
+    """Dynamically select all specialist agents to run in parallel."""
+    return ["aim_analyst", "strategy_analyst", "agent_picker"]
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Main CoachAgent
 # ─────────────────────────────────────────────────────────────────────────────
@@ -161,12 +166,15 @@ class CoachAgent:
         workflow.add_node("agent_picker", make_agent_picker_node(self.llm))
         workflow.add_node("coordinator", make_coordinator_node(self.llm, self.memory))
 
-        # Define flow: all specialists run first (can be parallelized),
-        # then coordinator synthesizes
-        workflow.set_entry_point("aim_analyst")
-        workflow.add_edge("aim_analyst", "strategy_analyst")
-        workflow.add_edge("strategy_analyst", "agent_picker")
-        workflow.add_edge("agent_picker", "coordinator")
+        # Define flow: run all specialists in parallel, then the coordinator
+        # synthesizes their outputs.
+        workflow.add_conditional_entry_point(
+            _get_specialist_entry_points,
+        )
+
+        # After the specialists run, they all route to the coordinator, which
+        # acts as a "join" step before producing the final response.
+        workflow.add_edge(["aim_analyst", "strategy_analyst", "agent_picker"], "coordinator")
         workflow.add_edge("coordinator", END)
 
         return workflow.compile()

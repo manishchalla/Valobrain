@@ -198,7 +198,6 @@ def aggregate_profile(matches: list[PlayerMatchStats], game_name: str, tag: str,
     n = len(matches)
     wins = sum(1 for m in matches if m.won)
 
-    from collections import Counter
     agent_counter = Counter(m.agent for m in matches)
     map_wins: dict[str, list] = {}
     for m in matches:

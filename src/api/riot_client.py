@@ -155,15 +155,24 @@ class RiotClient:
 
         match_ids = await self.get_val_match_history(puuid, count=count)
 
-        matches = []
-        for mid in match_ids:
-            try:
-                match = await self.get_val_match(mid)
-                matches.append(match)
-                logger.debug(f"  ✓ Fetched match {mid[:16]}...")
-                await asyncio.sleep(0.1)
-            except Exception as e:
-                logger.warning(f"  ✗ Failed match {mid[:16]}: {e}")
+        # Concurrently fetch matches with a semaphore to respect rate limits
+        semaphore = asyncio.Semaphore(5)  # Limit to 5 concurrent requests
+
+        async def _fetch_one_match(match_id: str) -> Optional[dict]:
+            async with semaphore:
+                try:
+                    match = await self.get_val_match(match_id)
+                    logger.debug(f"  ✓ Fetched match {match_id[:16]}...")
+                    # A small sleep can still be helpful to spread out requests over time
+                    await asyncio.sleep(0.2)
+                    return match
+                except Exception as e:
+                    logger.warning(f"  ✗ Failed to fetch match {match_id[:16]}: {e}")
+                    return None
+
+        tasks = [_fetch_one_match(mid) for mid in match_ids]
+        results = await asyncio.gather(*tasks)
+        matches = [m for m in results if m is not None]
 
         return {
             "account": account,

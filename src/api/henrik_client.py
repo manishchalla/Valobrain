@@ -6,6 +6,7 @@ Better match detail than official API for dev keys.
 """
 
 import os
+import asyncio
 from typing import Optional
 from src.utils.logger import logger
 
@@ -48,7 +49,7 @@ class HenrikClient:
         self._headers = {"Authorization": self.api_key} if self.api_key else {}
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(min=1, max=8))
-    async def _get(self, path: str, params: dict = None) -> dict:
+    async def _get(self, path: str, params: Optional[dict] = None) -> dict:
         try:
             import httpx
         except ImportError as exc:
@@ -61,7 +62,7 @@ class HenrikClient:
             resp = await client.get(url, headers=self._headers, params=params or {})
             if resp.status_code == 429:
                 logger.warning("Henrik rate limit hit. Waiting 5s...")
-                import asyncio; await asyncio.sleep(5)
+                await asyncio.sleep(5)
                 resp = await client.get(url, headers=self._headers, params=params or {})
             if resp.status_code in (401, 403):
                 logger.warning("Henrik key missing or invalid — using unauthenticated mode (lower limits)")

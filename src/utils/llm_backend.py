@@ -115,7 +115,8 @@ class LLMBackend:
 
     def _complete_groq_httpx(self, system: str, user: str, temp: float, api_key: str) -> str:
         """Direct Groq REST call — works even without the groq SDK installed."""
-        import httpx, json
+        import httpx
+        import json
         model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
         payload = {
             "model": model,

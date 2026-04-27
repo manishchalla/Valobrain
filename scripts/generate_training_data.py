@@ -19,7 +19,7 @@ load_dotenv()
 
 from src.api.henrik_client import HenrikClient
 from src.utils.match_parser import parse_henrik_match, aggregate_profile
-from src.agents.coach_agent import CoachAgent, CoachAgent
+from src.agents.coach_agent import CoachAgent
 
 app = typer.Typer()
 

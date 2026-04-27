@@ -11,7 +11,6 @@ import asyncio
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -169,7 +168,8 @@ if analyze_btn and game_name:
                 except Exception as e:
                     inner = getattr(e, 'last_attempt', None)
                     if inner is not None:
-                        inner = getattr(inner, 'exception', lambda: e)()
+                        inner_exc = getattr(inner, 'exception', None)
+                        inner = inner_exc() if callable(inner_exc) else e
                     else:
                         inner = getattr(e, '__cause__', None) or getattr(e, '__context__', None) or e
                     msg = str(inner).lower()
@@ -227,7 +227,8 @@ if analyze_btn and game_name:
         except Exception as e:
             inner = getattr(e, 'last_attempt', None)
             if inner is not None:
-                inner = getattr(inner, 'exception', lambda: e)()
+                    inner_exc = getattr(inner, 'exception', None)
+                    inner = inner_exc() if callable(inner_exc) else e
             else:
                 inner = getattr(e, '__cause__', None) or getattr(e, '__context__', None) or e
             msg = str(inner).lower()
@@ -245,10 +246,10 @@ elif analyze_btn:
 if not st.session_state.analyzed:
     st.info("👆 Enter a Riot ID in the sidebar to analyze real match data, or load sample data below.")
 
-    col1, col2 = st.columns([1, 3])
+    col1, _ = st.columns([1, 3])
     with col1:
         if st.button("📊 Load Demo Data", width='stretch'):
-            from src.utils.match_parser import PlayerMatchStats, aggregate_profile
+            from src.utils.match_parser import PlayerMatchStats
             import random
             random.seed(42)
 

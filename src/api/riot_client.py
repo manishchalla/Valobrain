@@ -121,9 +121,6 @@ class RiotClient:
         Get VALORANT ranked/competitive stats for a player.
         Returns tier, rank, RR, wins, losses.
         """
-        url = self._platform_url(
-            f"/val/ranked/v1/leaderboards/by-act/NONE?size=1"
-        )
         # Use match-based rank extraction as fallback
         return {"tier": "UNRANKED", "rr": 0, "wins": 0, "losses": 0}
 

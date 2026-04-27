@@ -11,13 +11,11 @@ Graph flow:
           → synthesize_coaching → save_memory → [END]
 """
 
-import os
-from typing import TypedDict, Annotated
+from typing import TypedDict
 from src.utils.logger import logger
 
 try:
     from langgraph.graph import StateGraph, END
-    from langgraph.graph.message import add_messages
     LANGGRAPH_AVAILABLE = True
 except ImportError:
     LANGGRAPH_AVAILABLE = False

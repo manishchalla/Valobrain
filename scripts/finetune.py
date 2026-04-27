@@ -11,7 +11,6 @@ Usage:
   python scripts/finetune.py --model mistralai/Mistral-7B-Instruct-v0.3 --epochs 3
 """
 
-import os
 import json
 import typer
 from pathlib import Path

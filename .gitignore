@@ -1,0 +1,102 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment & secrets — NEVER commit these
+.env
+*.key
+secrets/
+
+# Data files (too large for git)
+data/raw/
+data/processed/
+data/models/
+*.jsonl
+*.parquet
+
+# Notebooks output
+notebooks/.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Qdrant local storage
+qdrant_storage/
+
+# Model weights
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+
+# Memory storage (keep structure, not data)
+data/memory/*.json
+
+# --- Environments & Secrets ---
+.env
+.env.example
+# Note: Usually, we track .env.example but ignore .env. 
+# If you want to keep .env.example tracked, remove it from this list.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+# Ignore large auto-generated HTML reports
+prototype_Aluminum.html
+prototype_Steel.html
+
+# --- Data & Logs ---
+# It's usually best to ignore the contents of data/ but keep the folder
+data/*
+!data/.gitkeep
+*.log
+
+# --- OS & IDE ---
+.DS_Store
+.vscode/
+.idea/

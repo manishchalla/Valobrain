@@ -1,0 +1,67 @@
+# ValoBrain Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core LLM & Agent Framework ──────────────────────────────────────────────
+langchain>=0.3.0
+langchain-community>=0.3.0
+langgraph>=0.2.0
+langchain-openai>=0.2.0
+
+# ── LLM Provider SDKs ────────────────────────────────────────────────────────
+groq>=0.11.0                           # FREE Groq API — primary backend
+openai>=1.54.0                         # Optional OpenAI fallback
+litellm>=1.51.0                        # Optional multi-provider router
+ollama>=0.4.0                          # Optional local Ollama backend
+
+# ── Vector Database ─────────────────────────────────────────────────────────
+qdrant-client>=1.11.0
+
+# ── Embeddings ──────────────────────────────────────────────────────────────
+sentence-transformers>=3.0.0
+
+# ── Fine-tuning (GPU only — comment out if no GPU) ──────────────────────────
+# unsloth[colab-new]>=2024.11.0     # Uncomment for GPU fine-tuning
+# trl>=0.12.0                        # Uncomment for fine-tuning
+# peft>=0.13.0                       # Uncomment for fine-tuning
+# bitsandbytes>=0.44.0               # Uncomment for 4-bit quantization
+# transformers>=4.46.0               # Uncomment for fine-tuning
+torch>=2.1.0                        # Required for transformers image models and local model inference
+torchvision>=0.16.0                 # Required for transformers vision/data processing modules
+# ── Inference (CPU/GPU) ──────────────────────────────────────────────────────
+# vllm>=0.6.0                        # Uncomment if you have CUDA GPU
+ollama>=0.4.0                        # Local inference via Ollama (CPU friendly)
+
+# ── Data & ML ───────────────────────────────────────────────────────────────
+pandas>=2.1.0
+numpy>=1.26.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+
+# ── API & HTTP ───────────────────────────────────────────────────────────────
+httpx>=0.27.0
+aiohttp>=3.10.0
+requests>=2.32.0
+python-dotenv>=1.0.0
+
+# ── UI ───────────────────────────────────────────────────────────────────────
+streamlit>=1.39.0
+plotly>=5.24.0
+altair>=5.4.0
+
+# ── LLM Provider SDKs ────────────────────────────────────────────────────────
+openai>=1.54.0
+litellm>=1.51.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+pyyaml>=6.0.2
+rich>=13.9.0
+typer>=0.12.0
+loguru>=0.7.2
+tenacity>=9.0.0
+python-dateutil>=2.9.0
+tqdm>=4.66.0
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pytest-mock>=3.14.0
